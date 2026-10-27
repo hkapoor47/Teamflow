@@ -14,7 +14,7 @@ import {
 
 const ProjectContext = createContext(null);
 
-const API_BASE_URL = "http\://65.0.11.153:5001/api";
+const API_BASE_URL = "http://65.0.11.153/api";
 
 const CURRENT_USER_ID = "harshita";
 

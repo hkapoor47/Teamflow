@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://65.0.11.153:5001/api";
+const API_BASE_URL = "http://65.0.11.153/api";
 
 export function getToken() {
   return localStorage.getItem("token");
