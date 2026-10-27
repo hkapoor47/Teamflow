@@ -7,7 +7,7 @@ import DashboardLayout from "../layouts/DashboardLayout.jsx";
 
 
 
-const API_BASE_URL = "http://65.0.11.153:5001/api";
+const API_BASE_URL = "http://65.0.11.153/api";
 
 
 

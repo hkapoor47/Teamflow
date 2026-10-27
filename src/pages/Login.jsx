@@ -12,7 +12,7 @@ const Login = () => {
 
     try {
       const response = await fetch(
-        "http://65.0.11.153:5001/api/auth/login",
+        "http://65.0.11.153/api/auth/login",
         {
           method: "POST",
           headers: {

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Mail, ShieldCheck, LockKeyhole } from "lucide-react";
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || "http://65.0.11.153:5001/api").replace(/\/$/, "");
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || "http://65.0.11.153/api").replace(/\/$/, "");
 
 export default function ForgotPassword() {
   const [step, setStep] = useState("email");

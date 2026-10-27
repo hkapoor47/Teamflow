@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import DashboardLayout from "../layouts/DashboardLayout.jsx";
 import { useProjects } from "../context/ProjectContext.jsx";
 
-const API_BASE_URL = "http://65.0.11.153:5001/api";
+const API_BASE_URL = "http://65.0.11.153/api";
 
 const getToken = () => localStorage.getItem("token");
 

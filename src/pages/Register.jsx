@@ -64,7 +64,7 @@ const Register = () => {
         ? customDepartment.trim()
         : departmentChoice.trim();
 
-// -----------------------------
+    // -----------------------------
 
     // PASSWORD CHECK
 
@@ -104,7 +104,7 @@ try {
 
       const response = await fetch(
 
-        "http://65.0.11.153:5001/api/auth/register",
+        "http://65.0.11.153/api/auth/register",
 
         {
 
