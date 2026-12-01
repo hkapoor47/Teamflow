@@ -129,9 +129,6 @@ try {
             password,
 
             department,
-
-            skills,
-
           }),
 
         }
