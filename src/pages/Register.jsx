@@ -37,6 +37,41 @@ const Register = () => {
 
   const [departmentChoice, setDepartmentChoice] = useState("");
   const [customDepartment, setCustomDepartment] = useState("");
+  const [skills, setSkills] = useState([]);
+  const [skillInput, setSkillInput] = useState("");
+
+  const SKILL_SUGGESTIONS = {
+    "Web Development": ["HTML", "CSS", "JavaScript", "React", "Node.js", "Express.js", "MongoDB", "Next.js", "TypeScript"],
+    "Mobile Development": ["React Native", "Flutter", "Dart", "Kotlin", "Swift", "Firebase"],
+    "AI / Machine Learning": ["Python", "Machine Learning", "Deep Learning", "TensorFlow", "PyTorch", "自然语言处理", "Generative AI"],
+    "Data Science": ["Python", "SQL", "Pandas", "NumPy", "Power BI", "Tableau", "Statistics"],
+    "DevOps / Cloud": ["AWS", "Azure", "Docker", "Kubernetes", "Linux", "CI/CD", "Terraform"],
+    "Cyber Security": ["Network Security", "Linux", "Penetration Testing", "OWASP", "Python", "SIEM"],
+    "UI / UX Design": ["Figma", "Wireframing", "Prototyping", "User Research", "Adobe XD"],
+    "Finance": ["Excel", "Financial Analysis", "Accounting", "Financial Modelling", "Tally"],
+    "Marketing": ["SEO", "Social Media Marketing", "Content Writing", "Google Analytics", "Email Marketing"],
+    "Other": ["Communication", "Problem Solving", "Project Management", "Excel"],
+  };
+
+  const addSkill = (value) => {
+    const cleanedSkill = String(value || "").replace(/,/g, "").trim();
+    if (!cleanedSkill) return;
+
+    const alreadyAdded = skills.some(
+      (skill) => skill.toLowerCase() === cleanedSkill.toLowerCase()
+    );
+
+    if (!alreadyAdded) {
+      setSkills((currentSkills) => [...currentSkills, cleanedSkill]);
+    }
+    setSkillInput("");
+  };
+
+  const removeSkill = (skillToRemove) => {
+    setSkills((currentSkills) =>
+      currentSkills.filter((skill) => skill !== skillToRemove)
+    );
+  };
 
 
 
@@ -63,6 +98,18 @@ const Register = () => {
       departmentChoice === "Other"
         ? customDepartment.trim()
         : departmentChoice.trim();
+
+    // Include text entered in the skill box even if the user did not press Add.
+    const submittedSkills = [...skills];
+    const pendingSkill = skillInput.trim();
+    if (
+      pendingSkill &&
+      !submittedSkills.some(
+        (skill) => skill.toLowerCase() === pendingSkill.toLowerCase()
+      )
+    ) {
+      submittedSkills.push(pendingSkill);
+    }
 
     // -----------------------------
 
@@ -91,16 +138,16 @@ const Register = () => {
 
 
     if (!department) {
-
       alert("Please select or enter your department.");
-
       return;
-
     }
 
+    if (submittedSkills.length === 0) {
+      alert("Please add at least one skill.");
+      return;
+    }
 
-
-try {
+    try {
 
       const response = await fetch(
 
@@ -129,6 +176,8 @@ try {
             password,
 
             department,
+
+            skills: submittedSkills,
           }),
 
         }
@@ -746,9 +795,138 @@ try {
             </div>
 
 
+            {/* SKILLS */}
+            <div className="auth-input-group">
+              <label htmlFor="register-skill-input">
+                Skills <span style={{ color: "#ef4444" }}>*</span>
+              </label>
+
+              <p style={{ margin: "0 0 9px", color: "#94a3b8", fontSize: "13px" }}>
+                Add the skills you know. You can select suggestions or type your own.
+              </p>
+
+              <div className="auth-input-wrapper" style={{ gap: "8px" }}>
+                <input
+                  id="register-skill-input"
+                  name="skillInput"
+                  type="text"
+                  value={skillInput}
+                  onChange={(e) => setSkillInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === ",") {
+                      e.preventDefault();
+                      addSkill(skillInput);
+                    }
+                  }}
+                  placeholder="e.g. React, Python, SQL"
+                  aria-label="Enter a skill"
+                />
+                <button
+                  type="button"
+                  onClick={() => addSkill(skillInput)}
+                  disabled={!skillInput.trim()}
+                  style={{
+                    border: 0,
+                    borderRadius: "8px",
+                    padding: "8px 13px",
+                    background: "#14b8a6",
+                    color: "#062b2b",
+                    fontWeight: 700,
+                    cursor: skillInput.trim() ? "pointer" : "not-allowed",
+                    opacity: skillInput.trim() ? 1 : 0.55,
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  Add
+                </button>
+              </div>
+
+              {skills.length > 0 && (
+                <div
+                  aria-live="polite"
+                  style={{
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: "8px",
+                    marginTop: "12px",
+                  }}
+                >
+                  {skills.map((skill) => (
+                    <span
+                      key={skill}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "7px",
+                        padding: "7px 10px",
+                        borderRadius: "20px",
+                        background: "rgba(20, 184, 166, 0.14)",
+                        border: "1px solid rgba(20, 184, 166, 0.45)",
+                        color: "#99f6e4",
+                        fontSize: "13px",
+                      }}
+                    >
+                      {skill}
+                      <button
+                        type="button"
+                        onClick={() => removeSkill(skill)}
+                        aria-label={`Remove ${skill}`}
+                        style={{
+                          border: 0,
+                          background: "transparent",
+                          color: "inherit",
+                          cursor: "pointer",
+                          padding: 0,
+                          fontSize: "16px",
+                          lineHeight: 1,
+                        }}
+                      >
+                        ×
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <div style={{ marginTop: "13px" }}>
+                <span style={{ display: "block", color: "#94a3b8", fontSize: "12px", marginBottom: "8px" }}>
+                  Suggested skills for your department
+                </span>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "7px" }}>
+                  {(SKILL_SUGGESTIONS[departmentChoice] || SKILL_SUGGESTIONS.Other)
+                    .filter(
+                      (suggestion) =>
+                        !skills.some(
+                          (skill) => skill.toLowerCase() === suggestion.toLowerCase()
+                        )
+                    )
+                    .map((suggestion) => (
+                      <button
+                        key={suggestion}
+                        type="button"
+                        onClick={() => addSkill(suggestion)}
+                        style={{
+                          border: "1px solid rgba(148, 163, 184, 0.3)",
+                          borderRadius: "16px",
+                          padding: "6px 10px",
+                          background: "rgba(15, 23, 42, 0.55)",
+                          color: "#cbd5e1",
+                          cursor: "pointer",
+                          fontSize: "12px",
+                        }}
+                      >
+                        + {suggestion}
+                      </button>
+                    ))}
+                </div>
+              </div>
+
+              <small style={{ display: "block", marginTop: "8px", color: "#94a3b8" }}>
+                Add at least one skill to create your account.
+              </small>
+            </div>
+
             {/* TERMS */}
-
-
 
             <div className="terms-checkbox">
 
